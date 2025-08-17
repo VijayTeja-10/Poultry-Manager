@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>SmartPoultryFarming</title>
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+</head>
+<body>
+    
+    <header>
+        <h1 align="center">Poultry Manager</h1>
+        <nav>
+            <a href="{% url 'BreedSelector' %}"><button>Breed Selector</button></a>
+            <a href="{% url 'BroodApp' %}"><button>Brooding</button></a>
+        </nav>
+    </header>
+    <div class="cls"></div>
+    </div>
+    <main>
+        <div class="intro">
+            <h2>Introduction :</h2>
+            <p>This is a webapplication focused on Poultry Farming.</p>
+            <p>Useful for making the poultry farming more advanced and smart</p>
+            <p>There are Multiple Modules for managing Multiple things in poultrty farming </p>
+            <p>Modules are currently available are mentioned below</p>
+            <h1>Modules</h1>
+        </div>
+        <div class="c">
+            <div class="c1">
+                <h1>1.  Selecting Breeds:</h1>
+                <p>
+                    Choose breeds based on your goals (e.g., egg production, meat production, or dual-purpose),location,climateConditions.
+                    <br>Common poultry includes chickens, ducks, turkeys, and quails.
+                </p>
+            </div>
+            <div class="c2">
+                <h1>2.  Brooding:</h1>
+                <p>Creating an Application that helps poultry farmers for the brooding for the poultry.
+                   <br>Whish is useful for assurance of the chicken growth.
+                </p>
+            </div>
+        </div>       
+    </main>
+
+
+</body>
+</html>

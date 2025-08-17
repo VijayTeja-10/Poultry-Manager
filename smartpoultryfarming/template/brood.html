@@ -1,0 +1,34 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breed Selector</title>
+    <link rel="stylesheet" href="{% static 'styles/brood.css' %}">
+</head>
+<body>
+    <h1>Brooding  Application</h1>
+    {% if not response %}
+    <form id="Brooding application" action="display">
+        <label >Environmental data :</label>
+        <input type="text"  name="environmentaldata">
+
+        <label >Type of breed : </label>
+        <input type="text"  name="Typeofbreed">
+
+        <label >Type of feed :</label>
+        <input type="text"  name="Typeoffeed">
+
+        <label >Health status/Observation :</label>
+        <input type="text" name="Health">
+
+        <label >Other :</label>
+        <input type="text"  name="other">
+
+        <input type="submit" class="confirm-button" value="submit"></button>
+    </form>
+    {% else %}
+     <h2>{{response|safe}}</h2>
+    {% endif %}
+</body>
+</html>

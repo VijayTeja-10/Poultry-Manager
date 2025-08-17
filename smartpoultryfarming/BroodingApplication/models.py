@@ -1,0 +1,24 @@
+from django.db import models
+import google.generativeai as genai
+# Create your models here.
+class AiModel:
+    def __init__(self,i1,i2,i3,i4,i5):
+        self.pop=i1
+        self.cc=i2
+        self.loc=i3
+        self.sa=i4
+        self.o=i5
+
+    def process(self):
+        genai.configure(api_key="your api key")  #gemini model access key
+        model = genai.GenerativeModel("gemini-2.5-flash")#update model over the time
+
+        inputformat = (f'''Tell me the how was the brooding of chicken based on following input parameters Environmental Data={self.pop},
+                Type of Breed={self.cc},Type of feed to chicken={self.sa},Health status/Observations = {self.loc}''')
+        if self.o:inputformat+=f'and my others things to say {self.o}'
+        inputformat=self.tune(inputformat)
+        response = model.generate_content(inputformat)  # storing reply or response from api
+        return response.text
+    def tune(self,pt):
+        return f'{pt} and finally you have to say is it good brooding and your highly recommended optimizations and your insights like about diet,temperature/environment, etc to maintain and metion why thats it without any extra'
+

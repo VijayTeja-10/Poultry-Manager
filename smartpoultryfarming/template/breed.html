@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breed Selector</title>
+    <link rel="stylesheet" href="{% static 'styles/work1.css' %}">
+</head>
+<body>
+    <h1>BreedSelector</h1>
+    {% if not response %}
+    <form id="breedSelectorForm" action="display">
+        <label>Purpose Of Poultry</label>
+        <select  name="purpose">
+            <option value="">Select</option>
+            <option value="eggs">Egg Production</option>
+            <option value="meat">Meat Production</option>
+            <option value="Both Egg Production and Meat Production">Both Egg Production and Meat Production</option>
+        </select>
+
+        <label >Climate Conditions</label>
+        <select  name="climate">
+            <option value="">Select</option>
+            <option value="hot">Hot</option>
+            <option value="Moderate">Moderate</option>
+            <option value="cold">Cold</option>
+        </select>
+
+        <label >Location</label>
+        <input type="text"  name="location">
+
+        <label >Space Availability</label>
+        <input type="text" name="space">
+
+        <label >Other</label>
+        <input type="text"  name="other">
+
+        <input type="submit" class="confirm-button" value="Confirm">
+    </form>
+    {% else %}
+    <h1>{{response|safe}}</h1>
+    {% endif %}
+</body>
+</html>
